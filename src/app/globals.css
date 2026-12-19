@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Brand tokens: palette follows a national commercial-roofing look (deep blue, red-to-orange CTA, warm sand). */
+@theme {
+  --color-brand-900: #04386b;
+  --color-brand-800: #00498c;
+  --color-brand-700: #005aa8;
+  --color-brand-600: #0070c9;
+  --color-brand-500: #1e86dc;
+  --color-flame-500: #d8243c;
+  --color-flame-400: #f0892b;
+  --color-sand-100: #f6efe8;
+  --color-sand-200: #ebddce;
+  --color-sand-300: #dcc8b2;
+  --color-ink-950: #0a1a2b;
+  --color-ink-900: #2b2f33;
+  --color-ink-700: #454b52;
+  --color-mist-50: #f7f8fa;
+  --color-mist-100: #eef1f5;
+  --color-mist-200: #dce2ea;
+  --font-sans: var(--font-opensans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility bg-cta { background-image: linear-gradient(100deg, #d8243c 0%, #f0892b 100%); }
+@utility bg-navy { background-image: linear-gradient(115deg, #04386b 0%, #00498c 45%, #0070c9 100%); }
+@utility container-x { margin-inline: auto; width: 100%; max-width: 1320px; padding-inline: 1.5rem; @media (min-width: 40rem) { padding-inline: 3rem; } }
+@utility title-bar { display: block; margin-top: 1rem; height: 0.25rem; width: 6rem; border-radius: 9999px; background-color: var(--color-brand-700); }
+@utility h2 { font-size: 1.875rem; @media (min-width: 40rem) { font-size: 3rem; line-height: 1.1; } }
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px;
+  padding: 0.875rem 2rem; font-size: 1rem; font-weight: 600; color: #fff;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.15); transition: transform 0.15s, box-shadow 0.15s;
+  &:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgb(0 0 0 / 0.2); }
+}
+@utility btn-red { background-image: linear-gradient(100deg, #d8243c 0%, #f0892b 100%); }
+@utility btn-blue { background-color: var(--color-brand-800); &:hover { background-color: var(--color-brand-700); } }
+
+/* US map: the photo is a fixed layer inside a masked box, so it stays put while the map scrolls over it.
+   Works on desktop and mobile (no background-attachment: fixed, which iOS ignores). */
+.us-mask { -webkit-mask: url(/us-mask.svg) center / 100% 100% no-repeat; mask: url(/us-mask.svg) center / 100% 100% no-repeat; }
+
+@keyframes faq-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+details[open] > .faq-answer { animation: faq-in 0.35s ease-out; }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { background: #fff; font-family: var(--font-sans); font-size: 17px; line-height: 1.6; color: var(--color-ink-900); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.12; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-brand-600); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
